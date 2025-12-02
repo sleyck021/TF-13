@@ -1,0 +1,19 @@
+export type WebSocketStatus = "connecting" | "open" | "closing" | "closed" | "unavailable";
+
+export type ChatRoom = "sala_aula" | "sala_trabalho";
+
+export interface UseWebSocketOptions {
+    room?: ChatRoom;
+    onOpen?: () => void;
+    onClose?: () => void;
+    onError?: (error: Event) => void;
+    onMessage?: (event: MessageEvent) => void;
+}
+
+export interface UseWebSocketReturn {
+    status: WebSocketStatus;
+    lastMessage: string | null;
+    sendMessage: (message: string) => void;
+    disconnect: () => void;
+    currentRoom: ChatRoom;
+}
